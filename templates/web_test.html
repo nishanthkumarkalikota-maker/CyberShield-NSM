@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>🛡 Web Attack Tester</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+
+        <label class="form-label">Source IP</label>
+
+        <input
+            type="text"
+            class="form-control"
+            name="ip"
+            placeholder="8.8.8.8"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label class="form-label">HTTP Payload</label>
+
+        <textarea
+            class="form-control"
+            name="payload"
+            rows="6"
+            placeholder="Enter HTTP payload..."
+            required></textarea>
+
+    </div>
+
+    <button class="btn btn-primary">
+
+        Analyze Payload
+
+    </button>
+
+</form>
+
+{% if result %}
+
+<div class="alert alert-info mt-4">
+
+    <strong>Detection:</strong>
+
+    {{ result }}
+
+</div>
+
+{% endif %}
+
+{% endblock %}

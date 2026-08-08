@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    SSH Brute Force Detection
+</h2>
+
+<table class="table table-hover table-bordered">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>IP Address</th>
+<th>Attack Type</th>
+<th>Attempts</th>
+<th>Status</th>
+<th>Timestamp</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for attack in attacks %}
+
+<tr>
+
+<td>{{ attack.ip }}</td>
+
+<td>{{ attack.attack_type }}</td>
+
+<td>{{ attack.attempts }}</td>
+
+<td>
+
+{% if attack.status=="Critical" %}
+
+<span class="badge bg-danger">
+Critical
+</span>
+
+{% elif attack.status=="Warning" %}
+
+<span class="badge bg-warning text-dark">
+Warning
+</span>
+
+{% else %}
+
+<span class="badge bg-success">
+Normal
+</span>
+
+{% endif %}
+
+</td>
+
+<td>{{ attack.timestamp }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

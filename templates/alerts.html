@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">📋 Alert History</h2>
+
+<div class="card shadow">
+
+    <div class="card-header bg-dark text-white">
+        All Detected Alerts
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-striped table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Module</th>
+                    <th>IP Address</th>
+                    <th>Attack</th>
+                    <th>Severity</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for alert in alerts %}
+
+            <tr>
+
+                <td>{{ alert[0] }}</td>
+                <td>{{ alert[1] }}</td>
+                <td>{{ alert[2] }}</td>
+
+                <td>
+
+                    {% if alert[3] == "Critical" %}
+                        <span class="badge bg-danger">Critical</span>
+
+                    {% elif alert[3] == "Warning" %}
+                        <span class="badge bg-warning text-dark">Warning</span>
+
+                    {% else %}
+                        <span class="badge bg-success">Normal</span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
